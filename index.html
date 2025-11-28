@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minitask</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style></style>
+  </head>
+  <body>
+    <header class="flex justify-between bg-black">
+      <h1 class="m-3 ml-10 text-xl font-bold text-white">Hilmy</h1>
+      <nav class="flex gap-5 m-3 mr-10 text-white font-medium">
+        <a href="./about.html">
+          <p>About</p>
+        </a>
+        <a href="/">
+          <p>Movie</p>
+        </a>
+        <a href="./contact.html">
+          <p>Contact</p>
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- section 1  -->
+      <section
+        class="grid bg-blue-100 min-h-screen p-[30px] m-[30px] grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+      >
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+        <div class="bg-white h-[350px] text-center"></div>
+      </section>
+    </main>
+
+    <script>
+      const API_KEY = "8277907f2f12260ea27be8b6301c557f";
+      const BASE_URL =
+        "https://api.themoviedb.org/3/movie/popular?api_key=" + API_KEY;
+
+      async function getData() {
+        try {
+          const response = await axios.get(BASE_URL);
+          const data = response.data;
+
+          if (!data.results) {
+            console.error("results TIDAK ADA! Struktur data:", data);
+            return;
+          }
+
+          // ambil semua div card
+          const cards = document.querySelectorAll("section > div");
+
+          // isi card satu per satu
+          data.results.slice(0, cards.length).forEach((movie, index) => {
+            cards[index].innerHTML = `
+          <img 
+            src="https://image.tmdb.org/t/p/w500${movie.poster_path}" 
+            alt="${movie.title}"
+            class="w-full h-[300px] object-cover"
+          >
+          <h3 class="font-bold mt-3">${movie.title}</h3>
+        `;
+          });
+        } catch (error) {
+          console.log("ERROR:", error);
+        }
+      }
+
+      getData();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+
+    <!-- Fonts -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <p class="logo">Muhammad Hilmy Haidar Aly</p>
+
+      <input type="checkbox" id="nav-toggle" />
+      <label for="nav-toggle" class="hamburger">&#9776;</label>
+
+      <nav>
+        <a href="./about.html"><p class="nav-item">About</p></a>
+        <a href="./index.html"><p class="nav-item">Movie</p></a>
+        <a href="./contact.html"><p class="nav-item">Contacts</p></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="about-section">
+        <div class="about-content">
+          <h1>About me</h1>
+          <p>
+            I’m Muhammad Hilmy Haidar Aly, a frontend developer from Indonesia
+            who enjoys turning interface ideas into clean, responsive web
+            experiences.
+          </p>
+        </div>
+
+        <div class="about-photo">
+          <svg viewBox="0 0 600 600">
+            <circle r="200" cx="250" cy="250" fill="#4DF0DE" />
+
+            <mask id="svgmask1">
+              <rect width="600" height="400" fill="black" />
+              <circle r="200" cx="250" cy="250" fill="white" />
+            </mask>
+
+            <image
+              x="-50"
+              y="105"
+              width="600"
+              height="400"
+              href="./assets/hilmy.png"
+              mask="url(#svgmask1)"
+            />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ========================= -->
+      <!-- CHART SECTION -->
+      <!-- ========================= -->
+      <section style="padding: 40px 0; text-align: center">
+        <h1 class="title-contact" style="text-align: center">Graph</h1>
+        <hr class="contact-hr" />
+
+        <div style="width: 90%; max-width: 700px; margin: 30px auto">
+          <label>Pilih Data:</label>
+          <select id="chartSelect" style="padding: 8px; width: 200px">
+            <option value="1">Dataset 1 - Skills</option>
+            <option value="2">Dataset 2 - Projects</option>
+            <option value="3">Dataset 3 - Experience</option>
+          </select>
+
+          <canvas id="dynamicChart" style="margin-top: 30px"></canvas>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section>
+        <h1 class="title-contact">Contact</h1>
+        <hr class="contact-hr" />
+
+        <form
+          style="display: flex; flex-direction: column; align-items: center"
+        >
+          <div>
+            <label for="name" class="label-name">Name</label><br />
+            <input type="text" id="name" class="input-name" />
+          </div>
+
+          <div>
+            <label for="email" class="label-mail">Email</label><br />
+            <input type="email" id="email" class="input-mail" />
+          </div>
+
+          <div>
+            <label for="message" class="label-message">Message</label><br />
+            <textarea id="message" class="input-message"></textarea>
+          </div>
+
+          <button class="btn-send">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div
+        style="
+          display: flex;
+          justify-content: center;
+          margin-top: 50px;
+          gap: 30px;
+        "
+      >
+        <a href="https://www.instagram.com/hilmy98/" target="_blank">
+          <img
+            src="./assets/instagram.png"
+            alt="instagram"
+            style="width: 30px; height: 30px; object-fit: contain"
+          />
+        </a>
+
+        <a href="https://www.linkedin.com/in/m-hilmy/" target="_blank">
+          <img
+            src="./assets/linkedin.png"
+            alt="linkedin"
+            style="width: 30px; height: 30px; object-fit: contain"
+          />
+        </a>
+
+        <a href="https://mail.google.com/" target="_blank">
+          <img
+            src="./assets/email.png"
+            alt="mail"
+            style="width: 30px; height: 30px; object-fit: contain"
+          />
+        </a>
+      </div>
+
+      <div style="display: flex; justify-content: center; margin-top: -20px">
+        <p>Muhammad Hilmy Haidar Aly 2025</p>
+      </div>
+
+      <div class="footer-wave">
+        <img src="./assets/vector.png" alt="footer" />
+      </div>
+    </footer>
+
+    <!-- ========================= -->
+    <!-- CHART JS CDN + SCRIPT -->
+    <!-- ========================= -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const ctx = document.getElementById("dynamicChart");
+
+      // 3 DUMMY DATA
+      const chartData = {
+        1: {
+          labels: ["HTML", "CSS", "JS", "React", "Tailwind"],
+          data: [95, 90, 88, 85, 92],
+        },
+        2: {
+          labels: ["Web App", "Landing Page", "Dashboard", "Portfolio"],
+          data: [12, 8, 5, 20],
+        },
+        3: {
+          labels: ["UI/UX", "Frontend", "Backend", "Database"],
+          data: [90, 75, 60, 55],
+        },
+      };
+
+      let chart = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: chartData[1].labels,
+          datasets: [
+            {
+              label: "Value",
+              data: chartData[1].data,
+              borderWidth: 1,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: { y: { beginAtZero: true } },
+        },
+      });
+
+      document.getElementById("chartSelect").addEventListener("change", (e) => {
+        const selected = e.target.value;
+
+        chart.data.labels = chartData[selected].labels;
+        chart.data.datasets[0].data = chartData[selected].data;
+
+        chart.update();
+      });
+    </script>
+  </body>
+</html>
